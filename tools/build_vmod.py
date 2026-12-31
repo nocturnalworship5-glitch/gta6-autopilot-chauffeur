@@ -29,6 +29,7 @@ def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
     vmod_json = repo_root / "vmod.json"
     script_src = repo_root / "scripts" / "autopilot_chauffeur.luau"
+    lib_dir = repo_root / "scripts" / "lib"
 
     meta = json.loads(vmod_json.read_text(encoding="utf-8"))
     default_out = repo_root / "dist" / f"{meta['id']}-{meta['version']}.vmod"
@@ -46,6 +47,14 @@ def main() -> int:
         shutil.copy2(vmod_json, stage / "vmod.json")
         (stage / "scripts").mkdir(parents=True, exist_ok=True)
         shutil.copy2(script_src, stage / "scripts" / "autopilot_chauffeur.luau")
+        # The main script imports these shared VISE modules. Include them in
+        # the package when the repository contains them so a clean install
+        # does not depend on an unrelated checkout's scripts/lib directory.
+        if lib_dir.is_dir():
+            stage_lib = stage / "scripts" / "lib"
+            stage_lib.mkdir(parents=True, exist_ok=True)
+            for lib_src in sorted(lib_dir.glob("*.luau")):
+                shutil.copy2(lib_src, stage_lib / lib_src.name)
 
         cmd = [sys.executable, str(Path(args.vise_manage).resolve()), "mod", "pack", str(stage), "--out", str(out_path)]
         res = subprocess.run(cmd, check=False)
@@ -59,3 +68,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

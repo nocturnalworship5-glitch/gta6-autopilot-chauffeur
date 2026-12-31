@@ -62,8 +62,10 @@ Plus **5 Persistent Saved Favorite Slots** (`Safehouse`, `Favorite #2`, `Scenic 
 - **[VISE `0.9.10+`](https://github.com/letilav0/VISE/releases)** installed in your runner directory
 
 ### Option 1: Drop-In Install (Easiest - 10 Seconds)
-1. Download `autopilot_chauffeur.luau` from the **[Latest Release](https://github.com/nocturnalworship5-glitch/gta6-autopilot-chauffeur/releases/latest)** (or [`scripts/autopilot_chauffeur.luau`](scripts/autopilot_chauffeur.luau)).
-2. Copy it into your runner's `scripts\` folder (e.g. `E:\VODKA\scripts\autopilot_chauffeur.luau`).
+1. Download the complete script bundle from the **[Latest Release](https://github.com/nocturnalworship5-glitch/gta6-autopilot-chauffeur/releases/latest)**. The bundle must contain `autopilot_chauffeur.luau` and its `scripts/lib/` helper modules (`vise_helpers`, `vehicle_helpers`, `world_nav`, `menu_bridge`, `phone_app`, and `game_ui`).
+2. Copy the complete bundle into your runner's `scripts\` folder (e.g. `E:\VODKA\scripts\`), preserving the `scripts\lib\` subdirectory.
+
+Do not install only `autopilot_chauffeur.luau` into a clean VISE/Vodka Continued directory: the script imports the helper modules above and will not load without them.
 3. Launch the game - VISE loads it automatically!
 
 ### Option 2: Official VISE `.vmod` Package Install
@@ -123,3 +125,4 @@ python tools/build_vmod.py --vise-manage "path\to\VISE\tools\vise-manage.py"
 - Released under the **[MIT License](LICENSE)** by **[nocturnalworship5-glitch](https://github.com/nocturnalworship5-glitch)**.
 - Built on the **[VISE](https://github.com/letilav0/VISE)** Luau SDK (`phone_app`, `game_ui`, `world_nav`, `vise_helpers`, `vehicle_helpers`, `menu_bridge`).
 - Contains zero copyrighted game assets or proprietary binaries.
+
